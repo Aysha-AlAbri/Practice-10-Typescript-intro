@@ -15,9 +15,9 @@ interface User {
 }
 
 // Write the interface Admin here.
+interface Admin extends User{ permissions: string []}
 
 function rename(user: User, name: string): void {
-  user.id = 99;
   user.name = name;
 }
 

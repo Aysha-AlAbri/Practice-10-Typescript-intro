@@ -15,8 +15,18 @@
 
 function readAge(value: unknown): number {
   // your code
+  if (typeof value === "number") {
+    return value;
+  }
+  if (typeof value === "string" &&
+    value !== "" &&
+    Number(value) >= 0 &&
+    Number.isInteger(Number(value)) &&
+    String(Number(value)) === value) {
+    return Number(value);
+  }
+  return -1;
 }
-
 console.log(readAge(25));
 console.log(readAge("30"));
 console.log(readAge("abc"));

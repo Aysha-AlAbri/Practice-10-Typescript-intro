@@ -25,9 +25,80 @@
 // Emma
 // empty
 
-// Step 1: write Status and Book here.
 
-// Steps 2 to 9: write the functions here.
+type Status = "available" | "borrowed";
+
+interface Book {
+    id: number;
+    title: string;
+    author: string;
+    year: number;
+    status: Status;
+    borrowedBy?: string;
+}
+
+function addBook(books: Book[], title: string, author: string, year: number): Book[] {
+    const newBook: Book = { id: books.length + 1, title, author, year, status: "available", };
+    return [...books, newBook];
+}
+
+function findByAuthor(books: Book[], author: string): Book[] {
+    return books.filter((book) => book.author === author);
+}
+
+function findById(books: Book[], id: number): Book | undefined {
+    return books.find((book) => book.id === id);
+}
+
+function borrowBook(books: Book[], id: number, person: string): Book[] {
+    const target = findById(books, id);
+    if (!target || target.status === "borrowed") {
+        return books;
+    }
+
+    return books.map((book) => book.id === id ?
+        { ...book, status: "borrowed", borrowedBy: person } : book);
+}
+
+function returnBook(books: Book[], id: number): Book[] {
+    return books.map((book) => book.id === id ?
+        { ...book, status: "available", borrowedBy: undefined } : book
+    );
+}
+
+function countByStatus(books: Book[]): Record<Status, number> {
+    const counts: Record<Status, number> = {  available: 0, borrowed: 0, };
+
+    for (const book of books) {
+        counts[book.status]++;
+    }
+
+    return counts;
+}
+
+function describe(book: Book): string {
+    const base = `${book.title} by ${book.author} (${book.year})`;
+    if (book.status === "borrowed") {
+        return `${base} - borrowed by ${book.borrowedBy ?? "unknown"}`;
+    }
+    return `${base} - available`;
+}
+
+function oldest(books: Book[]): Book | undefined {
+    if (books.length === 0) {
+        return undefined;
+    }
+
+    let oldestBook = books[0];
+    for (const book of books) {
+        if (book.year < oldestBook.year) {
+            oldestBook = book;
+        }
+    }
+
+    return oldestBook;
+}
+
 
 let books: Book[] = [];
 books = addBook(books, "Dune", "Frank Herbert", 1965);

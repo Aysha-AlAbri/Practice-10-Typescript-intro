@@ -8,18 +8,21 @@
 //
 // Expected result:
 // npx tsc --noEmit prints nothing
+//npx tsc
+//npx tsc index.ts --ignoreConfig
 
-const nameInput = document.getElementById("name");
-const saveButton = document.querySelector("#save");
-const list = document.getElementById("list");
+const nameInput = document.getElementById("name") as HTMLInputElement;
+const saveButton = document.querySelector<HTMLButtonElement>("#save") ;
+const list = document.getElementById("list") as HTMLUListElement;
 
 function save(): void {
   const name = nameInput.value.trim();
-  const item = document.createElement("li");
+    const item = document.createElement("li");
 
-  item.textContent = name;
-  list.append(item);
-  saveButton.disabled = true;
-}
+    item.textContent = name;
+    list?.append(item);
+  if (saveButton) saveButton.disabled = true;
+  }
 
-saveButton.addEventListener("click", save);
+
+saveButton?.addEventListener("click", save);
